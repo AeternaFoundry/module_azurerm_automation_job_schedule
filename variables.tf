@@ -10,6 +10,10 @@ Optional:
     - job_schedule_id
     - parameters
     - run_on
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -20,6 +24,11 @@ EOT
     job_schedule_id         = optional(string)
     parameters              = optional(map(string))
     run_on                  = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
